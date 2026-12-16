@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ comercio.nome }} | OndeTem {% endblock %}
+{% block content %}
+    <a href="{% url 'categoria' comercio.categoria.slug %}" class="btn btn-outline-success rounded-pill px-3 mb-3">
+    <i class="bi bi-arrow-left me-2"></i>{{ comercio.categoria.nome }}</a>
+    <div class="detail-card mt-3">
+        {% if comercio.imagem %}
+            <img class="detail-image"
+                 src="{{ comercio.imagem.url }}"
+                 alt="{{ comercio.nome }}">
+        {% endif %}
+        <div class="p-4">
+            <div class="text-success fw-semibold">{{ comercio.categoria.nome }}</div>
+            <h1 class="h2 mt-1">{{ comercio.nome }}</h1>
+            {% if comercio.descricao %}<p>{{ comercio.descricao }}</p>{% endif %}
+            <hr>
+            <h2 class="h6">Endereço</h2>
+            <p>{{ comercio.endereco_completo }}</p>
+            {% if comercio.telefone %}<p><strong>Telefone:</strong> {{ comercio.telefone }}</p>{% endif %}
+            {% if comercio.whatsapp %}
+                <p><strong>WhatsApp:</strong> {{ comercio.whatsapp }}</p>
+                <a class="btn btn-success mb-3"
+                   target="_blank"
+                   rel="noopener"
+                   href="https://wa.me/55{{ comercio.whatsapp|cut:' '|cut:'('|cut:')'|cut:'-'|cut:'+' }}">Conversar pelo WhatsApp</a>
+            {% endif %}
+            {% if comercio.horario_funcionamento %}<h2 class="h6">Horário de funcionamento</h2><p>{{ comercio.horario_funcionamento|linebreaksbr }}</p>{% endif %}
+            {% if comercio.latitude and comercio.longitude %}
+                <a class="btn btn-outline-success"
+                   target="_blank"
+                   rel="noopener"
+                   href="https://www.google.com/maps?q={{ comercio.latitude }},{{ comercio.longitude }}">Ver no mapa</a>
+            {% elif comercio.endereco_completo %}
+                <a class="btn btn-outline-success"
+                   target="_blank"
+                   rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query={{ comercio.endereco_completo|urlencode }}">Ver no mapa</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

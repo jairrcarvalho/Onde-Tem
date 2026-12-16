@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}OndeTem | Início{% endblock %}
+{% block content %}
+  <style>
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 125px;
+    padding: 18px 10px;
+    background: #fff;
+    border: 1px solid #e5eae7;
+    border-radius: 18px;
+    color: #20352b;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    transition: all .2s ease;
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+    border-color: #087c54;
+    box-shadow: 0 6px 18px rgba(8, 124, 84, .10);
+    color: #087c54;
+  }
+
+  .category-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e2f2e9;
+    color: #087c54;
+    font-size: 23px;
+  }
+
+  .business-card {
+    display: block;
+    overflow: hidden;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e5eae7;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #20352b;
+    transition: all .2s ease;
+  }
+
+  .business-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+    color: #20352b;
+  }
+
+  .business-card img,
+  .business-placeholder {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+  }
+
+  .business-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2f2e9;
+    color: #087c54;
+    font-size: 42px;
+  }
+
+  .business-card h3 {
+    font-weight: 650;
+  }
+
+  .business-category {
+    color: #087c54;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  </style>
+  <section class="hero p-4 p-md-5 mb-4">
+    <h1 class="fw-bold">Encontre o que você procura.</h1>
+    <p class="mb-3">Comércios e serviços perto de você.</p>
+    <form method="get" class="d-flex gap-2">
+      <input class="form-control form-control-lg"
+             name="q"
+             value="{{ termo }}"
+             placeholder="Pesquise comércio, categoria ou bairro">
+      <button type="submit" class="btn btn-dark px-4">Buscar</button>
+    </form>
+  </section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Categorias</h2>
+  </div>
+  <div class="row g-3 mb-5">
+    {% for cat in categorias %}
+      <div class="col-6 col-md-3 col-lg-2">
+        <a class="category-card" href="{% url 'categoria' cat.slug %}">
+          <span class="category-icon">
+            {% if cat.slug == "academias" %}
+              <i class="bi bi-activity"></i>
+            {% elif cat.slug == "acougues" %}
+              <i class="bi bi-shop"></i>
+            {% elif cat.slug == "cafeterias" %}
+              <i class="bi bi-cup-hot"></i>
+            {% elif cat.slug == "farmacias" %}
+              <i class="bi bi-capsule"></i>
+            {% elif cat.slug == "lanchonetes" %}
+              <i class="bi bi-egg-fried"></i>
+            {% elif cat.slug == "lojas-de-roupas" %}
+              <i class="bi bi-bag"></i>
+            {% elif cat.slug == "material-de-construcao" %}
+              <i class="bi bi-hammer"></i>
+            {% elif cat.slug == "mercados-e-mercearias" %}
+              <i class="bi bi-cart3"></i>
+            {% elif cat.slug == "oficinas" %}
+              <i class="bi bi-wrench"></i>
+            {% elif cat.slug == "padarias" %}
+              <i class="bi bi-basket"></i>
+            {% elif cat.slug == "papelarias" %}
+              <i class="bi bi-journal-text"></i>
+            {% elif cat.slug == "pet-shops" %}
+              <i class="bi bi-heart"></i>
+            {% elif cat.slug == "restaurantes" %}
+              <i class="bi bi-egg-fried"></i>
+            {% elif cat.slug == "saloes-de-beleza" %}
+              <i class="bi bi-scissors"></i>
+            {% elif cat.slug == "sorveterias" %}
+              <i class="bi bi-snow"></i>
+            {% else %}
+              <i class="bi bi-shop"></i>
+            {% endif %}
+          </span>
+          <span>{{ cat.nome }}</span>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-secondary">As categorias serão adicionadas em breve.</p>
+    {% endfor %}
+  </div>
+  <h2 class="h4 mb-3">
+    {% if termo %}
+      Resultados da pesquisa
+    {% else %}
+      Comércios cadastrados
+    {% endif %}
+  </h2>
+  <div class="row g-3">
+    {% for item in comercios %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="business-card" href="{% url 'detalhes' item.pk %}">
+          {% if item.imagem %}
+            <img src="{{ item.imagem.url }}" alt="{{ item.nome }}">
+          {% else %}
+            <div class="business-placeholder">
+              {% if item.categoria.slug == "academias" %}
+                <i class="bi bi-activity"></i>
+              {% elif item.categoria.slug == "acougues" %}
+                <i class="bi bi-shop"></i>
+              {% elif item.categoria.slug == "cafeterias" %}
+                <i class="bi bi-cup-hot"></i>
+              {% elif item.categoria.slug == "farmacias" %}
+                <i class="bi bi-capsule"></i>
+              {% elif item.categoria.slug == "lanchonetes" %}
+                <i class="bi bi-egg-fried"></i>
+              {% elif item.categoria.slug == "lojas-de-roupas" %}
+                <i class="bi bi-bag"></i>
+              {% elif item.categoria.slug == "material-de-construcao" %}
+                <i class="bi bi-hammer"></i>
+              {% elif item.categoria.slug == "mercados-e-mercearias" %}
+                <i class="bi bi-cart3"></i>
+              {% elif item.categoria.slug == "oficinas" %}
+                <i class="bi bi-wrench"></i>
+              {% elif item.categoria.slug == "padarias" %}
+                <i class="bi bi-basket"></i>
+              {% elif item.categoria.slug == "papelarias" %}
+                <i class="bi bi-journal-text"></i>
+              {% elif item.categoria.slug == "pet-shops" %}
+                <i class="bi bi-heart"></i>
+              {% elif item.categoria.slug == "restaurantes" %}
+                <i class="bi bi-egg-fried"></i>
+              {% elif item.categoria.slug == "saloes-de-beleza" %}
+                <i class="bi bi-scissors"></i>
+              {% elif item.categoria.slug == "sorveterias" %}
+                <i class="bi bi-snow"></i>
+              {% else %}
+                <i class="bi bi-shop"></i>
+              {% endif %}
+            </div>
+          {% endif %}
+          <div class="p-3">
+            <div class="business-category">{{ item.categoria.nome }}</div>
+            <h3 class="h5 mt-1 mb-1">{{ item.nome }}</h3>
+            <p class="text-secondary small mb-0">
+              <i class="bi bi-geo-alt"></i>
+              {{ item.bairro|default:item.cidade }}
+            </p>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <p class="text-secondary">Nenhum estabelecimento encontrado.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

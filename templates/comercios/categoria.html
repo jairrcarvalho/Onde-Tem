@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ categoria.nome }} | OndeTem{% endblock %}
+{% block content %}
+
+<a href="{% url 'inicio' %}" class="btn btn-outline-success rounded-pill px-3 mb-3">
+    <i class="bi bi-arrow-left me-2"></i>
+    Voltar ao início
+</a>
+
+<div class="d-flex align-items-center gap-3 my-4">
+
+    <div class="category-icon">
+        {% if categoria.slug == "academias" %}
+            <i class="bi bi-activity"></i>
+        {% elif categoria.slug == "acougues" %}
+            <i class="bi bi-shop"></i>
+        {% elif categoria.slug == "cafeterias" %}
+            <i class="bi bi-cup-hot"></i>
+        {% elif categoria.slug == "farmacias" %}
+            <i class="bi bi-capsule"></i>
+        {% elif categoria.slug == "lanchonetes" %}
+            <i class="bi bi-egg-fried"></i>
+        {% elif categoria.slug == "lojas-de-roupas" %}
+            <i class="bi bi-bag"></i>
+        {% elif categoria.slug == "material-de-construcao" %}
+            <i class="bi bi-hammer"></i>
+        {% elif categoria.slug == "mercados-e-mercearias" %}
+            <i class="bi bi-cart3"></i>
+        {% elif categoria.slug == "oficinas" %}
+            <i class="bi bi-wrench"></i>
+        {% elif categoria.slug == "padarias" %}
+            <i class="bi bi-basket"></i>
+        {% elif categoria.slug == "papelarias" %}
+            <i class="bi bi-journal-text"></i>
+        {% elif categoria.slug == "pet-shops" %}
+            <i class="bi bi-heart"></i>
+        {% elif categoria.slug == "restaurantes" %}
+            <i class="bi bi-egg-fried"></i>
+        {% elif categoria.slug == "saloes-de-beleza" %}
+            <i class="bi bi-scissors"></i>
+        {% elif categoria.slug == "sorveterias" %}
+            <i class="bi bi-snow"></i>
+        {% else %}
+            <i class="bi bi-shop"></i>
+        {% endif %}
+    </div>
+
+    <div>
+        <h1 class="h3 mb-0">{{ categoria.nome }}</h1>
+        <p class="text-secondary small mb-0">
+            Confira os estabelecimentos desta categoria.
+        </p>
+    </div>
+
+</div>
+
+<div class="row g-3">
+
+    {% for item in comercios %}
+
+        <div class="col-12 col-md-6 col-lg-4">
+
+            <a class="business-card"
+               href="{% url 'detalhes' item.pk %}">
+
+                {% if item.imagem %}
+
+                    <img src="{{ item.imagem.url }}"
+                         alt="{{ item.nome }}">
+
+                {% else %}
+
+                    <div class="business-placeholder">
+
+                        {% if categoria.slug == "academias" %}
+                            <i class="bi bi-activity"></i>
+                        {% elif categoria.slug == "acougues" %}
+                            <i class="bi bi-shop"></i>
+                        {% elif categoria.slug == "cafeterias" %}
+                            <i class="bi bi-cup-hot"></i>
+                        {% elif categoria.slug == "farmacias" %}
+                            <i class="bi bi-capsule"></i>
+                        {% elif categoria.slug == "lanchonetes" %}
+                            <i class="bi bi-egg-fried"></i>
+                        {% elif categoria.slug == "lojas-de-roupas" %}
+                            <i class="bi bi-bag"></i>
+                        {% elif categoria.slug == "material-de-construcao" %}
+                            <i class="bi bi-hammer"></i>
+                        {% elif categoria.slug == "mercados-e-mercearias" %}
+                            <i class="bi bi-cart3"></i>
+                        {% elif categoria.slug == "oficinas" %}
+                            <i class="bi bi-wrench"></i>
+                        {% elif categoria.slug == "padarias" %}
+                            <i class="bi bi-basket"></i>
+                        {% elif categoria.slug == "papelarias" %}
+                            <i class="bi bi-journal-text"></i>
+                        {% elif categoria.slug == "pet-shops" %}
+                            <i class="bi bi-heart"></i>
+                        {% elif categoria.slug == "restaurantes" %}
+                            <i class="bi bi-egg-fried"></i>
+                        {% elif categoria.slug == "saloes-de-beleza" %}
+                            <i class="bi bi-scissors"></i>
+                        {% elif categoria.slug == "sorveterias" %}
+                            <i class="bi bi-snow"></i>
+                        {% else %}
+                            <i class="bi bi-shop"></i>
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="p-3">
+
+                    <div class="business-category">
+                        {{ categoria.nome }}
+                    </div>
+
+                    <h2 class="h5 mt-1 mb-1">
+                        {{ item.nome }}
+                    </h2>
+
+                    <p class="text-secondary small mb-0">
+                        <i class="bi bi-geo-alt"></i>
+                        {{ item.bairro }}
+                        {% if item.bairro %}·{% endif %}
+                        {{ item.cidade }}
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p class="text-secondary">
+            Ainda não há comércios aprovados nesta categoria.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
