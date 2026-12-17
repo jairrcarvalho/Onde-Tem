@@ -85,7 +85,7 @@ python manage.py migrate
 Para cadastrar as categorias e os estabelecimentos de demonstração, execute:
 
 ```bash
-python popular_banco.py
+python banco_de_comercios.py
 ```
 
 Esse comando adicionará 10 categorias e 20 estabelecimentos de demonstração.
